@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regex Script Check</title>
+<meta name="description" content="Check whether your search regex breaks Sinhala, Tamil, Hindi or Arabic words, and copy the fixed pattern.">
+<meta property="og:title" content="Does your search regex break Tamil?">
+<meta property="og:description" content="Paste your pattern, see which words it cuts apart, and copy the fix. Runs in your browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f6fd6'/><path d='M8 9v14M24 9v14M16 6v20' stroke='white' stroke-width='3' stroke-linecap='round' stroke-dasharray='20 0'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Does your search regex break Tamil?</h1>
+    <p>Paste the pattern your search uses. See which Sinhala, Tamil, Hindi or Arabic words it cuts apart, then copy the fix.</p>
+  </header>
+
+  <section class="panel" aria-label="Pattern and text">
+    <div class="row">
+      <div><label for="flavor">Language</label>
+      <select id="flavor">
+        <option value="python">Python (re)</option>
+        <option value="javascript">JavaScript</option>
+      </select></div>
+      <div><label for="preset">Start from</label>
+      <select id="preset"></select></div>
+    </div>
+    <label for="pattern">Your pattern</label>
+    <input id="pattern" class="mono" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="error">
+    <p id="error" class="error" role="alert"></p>
+    <label for="text">Sample text</label>
+    <textarea id="text" rows="2" spellcheck="false" dir="auto"></textarea>
+    <div class="samples" id="samples" aria-label="Sample texts"></div>
+  </section>
+
+  <section class="output" aria-live="polite">
+    <h2 id="verdict"></h2>
+    <p id="note" class="note"></p>
+    <div class="compare">
+      <div><h3>Your pattern finds</h3><div id="before" class="tokens" dir="auto"></div></div>
+      <div><h3>Fixed pattern finds</h3><div id="after" class="tokens" dir="auto"></div></div>
+    </div>
+    <div id="fixbox">
+      <h3>Fixed pattern</h3>
+      <div class="fix"><code id="fix"></code><button id="copy" type="button">Copy pattern</button></div>
+      <p id="fixnote" class="note"></p>
+    </div>
+  </section>
+
+  <section class="output">
+    <h2>What it does to search results</h2>
+    <p class="note">A keyword search returns every document that shares a token with the query. Edit the query and documents to try your own.</p>
+    <label for="query">Query</label>
+    <input id="query" spellcheck="false" dir="auto">
+    <label for="docs">Documents, one per line</label>
+    <textarea id="docs" rows="3" spellcheck="false" dir="auto"></textarea>
+    <div class="scroll"><table>
+      <thead><tr><th scope="col">Document</th><th scope="col">Your pattern</th><th scope="col">Fixed pattern</th></tr></thead>
+      <tbody id="results"></tbody>
+    </table></div>
+  </section>
+
+  <section class="about">
+    <h2>Why this happens</h2>
+    <p>Many scripts write vowels as combining marks attached to a letter. Python's <code>\w</code> matches letters and digits but not those marks, so a word is cut at every vowel sign. JavaScript's <code>\w</code> only knows ASCII, so it skips these words completely.</p>
+    <p>It doesn't fix Thai, Lao, Khmer, Burmese, Chinese or Japanese. They don't put spaces between words, so they need a word segmenter.</p>
+    <p><a href="https://github.com/Nipuna-Lakruwan/regex-script-check">Source code</a> · <a href="https://github.com/deepset-ai/haystack/pull/13781">The Haystack fix behind it</a> · <a href="https://nipuna-lakruwan.github.io">Nipuna Lakruwan</a></p>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
